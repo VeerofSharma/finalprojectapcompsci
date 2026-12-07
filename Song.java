@@ -9,7 +9,7 @@ public class Song {
         this.title = title;
         this.artist = artist;
         this.durationSeconds = durationSeconds;
-        this.isExplicit = isExplicit;
+        this.isExplicit = isExplicit;   //;aihf;iawehf;iawefjawelkf;
         this.playCount = 0;
     }
 
