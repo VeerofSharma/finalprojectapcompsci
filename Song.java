@@ -10,11 +10,11 @@ public class Song {
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("Title cannot be null or blank");
         }
-        // FIX: Reject null or blank artist names to avoid printing "null" or empty values
+        // FIX: Reject null or blank artist names to avoid printing "null" or empty values @author Evan Lu, @reviewer Alex Saroukhanoff
         if (artist == null || artist.isBlank()) {
             throw new IllegalArgumentException("Artist cannot be null or blank");
         }
-        // FIX: Reject negative durations that cause invalid minute/second math
+        // FIX: Reject negative durations that cause invalid minute/second math @author Alex Saroukhanoff, @reviewer Veer Sharma
         if (durationSeconds < 0) {
             throw new IllegalArgumentException("Duration cannot be negative");
         }
@@ -42,7 +42,7 @@ public class Song {
     public String getFormattedDuration() {
         int mins = durationSeconds / 60;
         int secs = durationSeconds % 60;
-        // FIX: Format as "M:SS" with a colon and leading zero instead of "mins + secs + """
+        // FIX: Format as "M:SS" with a colon and leading zero instead of "mins + secs + """ @author Veer Sharma, @reviewer Alex Saroukhanoff
         return String.format("%d:%02d", mins, secs);
     }
 
