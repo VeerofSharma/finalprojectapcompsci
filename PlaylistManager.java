@@ -103,19 +103,66 @@ public class PlaylistManager {
     // =========================================================================
 
     /**
-     * Removes the first song matching title (case-insensitive), shifts remaining
-     * elements left, sets the vacated trailing slot to null, and updates songCount.
+     * Removes the first song with a matching title (ignoring upper/lowercase),
+     * shifts later songs left to close the gap, clears the last spot, and updates songCount.
      */
-    public boolean removeSong(String title) {
-        // TODO: Implement this method
+    public boolean removeSong(String title) { //@author Alex Saroukhanoff, @reviewer Veer Sharma
+        // Stop early if there's no valid title or the playlist is empty 
+        if (title == null || title.isBlank() || songCount == 0) {
+            return false;
+        }
+
+        // Look through only the filled spots in the array (0 up to songCount - 1)
+        for (int i = 0; i < songCount; i++) {
+            // Check if this song matches the title (ignoring upper/lowercase)
+            if (songs[i].getTitle().equalsIgnoreCase(title.trim())) {
+
+                // Shift every song after index i one spot to the left
+                for (int j = i; j < songCount - 1; j++) {
+                    songs[j] = songs[j + 1];
+                }
+
+                // Clear the leftover duplicate at the end and lower songCount
+                songs[songCount - 1] = null;
+                songCount--;
+
+                // Done! Return true after removing the first match
+                return true;
+            }
+        }
+
+        // No matching song was found
         return false;
     }
 
     /**
-     * Returns a new, exact-sized Song[] containing all songs by the given artist (case-insensitive).
+     * Returns a new Song array sized to fit only the songs by the given artist
+     * (ignoring upper/lowercase).
      */
-    public Song[] getArtistSpotlight(String artist) {
-        // TODO: Implement this method
-        return new Song[0];
+    public Song[] getArtistSpotlight(String artist) { //@author Veer Sharma, @reviewer Evan Lu
+        // Return an empty array if no artist name was given
+        if (artist == null || artist.isBlank()) {
+            return new Song[0];
+        }
+
+        // Step 1: Count how many songs match so we know the exact array size needed
+        int count = 0;
+        for (int i = 0; i < songCount; i++) {
+            if (songs[i].getArtist().equalsIgnoreCase(artist.trim())) {
+                count++;
+            }
+        }
+
+        // Step 2: Create the exact-sized array and fill it with matching songs
+        Song[] matches = new Song[count];
+        int index = 0;
+        for (int i = 0; i < songCount; i++) {
+            if (songs[i].getArtist().equalsIgnoreCase(artist.trim())) {
+                matches[index] = songs[i];
+                index++;
+            }
+        }
+
+        return matches;
     }
 }
