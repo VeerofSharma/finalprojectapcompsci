@@ -30,11 +30,9 @@ public class PlaylistManager {
      * Returns true if found and played, false otherwise.
      */
     public boolean playSong(String targetTitle) {
-        for (int i = 0; i < songs.length; i++) {
+        for (int i = 0; i < songCount; i++) {
             String currentTitle = songs[i].getTitle();
-            currentTitle.toLowerCase();
-            targetTitle.toLowerCase();
-            if (currentTitle == targetTitle) {
+            if (currentTitle.equalsIgnoreCase(targetTitle)) { //BUG FIX: Changed '==' to '.equalsIgnoreCase()' @author Evan Lu, @reviewer Veer Sharma
                 songs[i].incrementPlays();
                 return true;
             }
@@ -47,8 +45,8 @@ public class PlaylistManager {
      */
     public int countCleanShortSongs(int maxSeconds) {
         int count = 0;
-        for (int i = 0; i < songCount; i++) {
-            if (!songs[i].isExplicit() || songs[i].getDurationSeconds() <= maxSeconds) {
+        for (int i = 0; i < songCount; i++) { //BUG FIX: Changed '||' to '&&' so it does AND instead of OR @author Evan Lu, @reviewer Veer Sharma
+            if (!songs[i].isExplicit() && songs[i].getDurationSeconds() <= maxSeconds) {
                 count++;
             }
         }
@@ -63,7 +61,7 @@ public class PlaylistManager {
             return null;
         }
         Song topSong = songs[0];
-        for (int i = 1; i <= songCount; i++) {
+        for (int i = 1; i < songCount; i++) { //BUG FIX: changed '<=' to '<' so it stays in bounds. @author Evan Lu, @reviewer Alex Saroukhanoff
             if (songs[i].getPlayCount() > topSong.getPlayCount()) {
                 topSong = songs[i];
             }
@@ -79,7 +77,10 @@ public class PlaylistManager {
         String initials = "";
         for (int i = 0; i < songCount; i++) {
             String t = songs[i].getTitle().trim();
-            initials += t.substring(0, 1).toUpperCase();
+            // BUG FIX: Only take substring(0, 1) if t is not empty so blank titles don't crash @author Alex Saroukhanoff, @reviewer Evan Lu
+            if (t.length() > 0) {
+                initials += t.substring(0, 1).toUpperCase();
+            }
         }
         return initials;
     }
@@ -89,7 +90,8 @@ public class PlaylistManager {
      */
     public boolean hasDuplicateTitles() {
         for (int i = 0; i < songCount; i++) {
-            for (int j = 0; j < songCount; j++) {
+            //bugfix: Changed 'j = i' to 'j = i + 1' so it doesn't compare the same song to itself @author alex Saroukhanoff, @reviewer Veer Sharma
+            for (int j = i+1; j < songCount; j++) {
                 if (songs[i].getTitle().equalsIgnoreCase(songs[j].getTitle())) {
                     return true;
                 }
@@ -103,66 +105,51 @@ public class PlaylistManager {
     // =========================================================================
 
     /**
-     * Removes the first song with a matching title (ignoring upper/lowercase),
-     * shifts later songs left to close the gap, clears the last spot, and updates songCount.
+     * Removes the first song matching title (case-insensitive), shifts remaining
+     * elements left, sets the vacated trailing slot to null, and updates songCount.
      */
-    public boolean removeSong(String title) { //@author Alex Saroukhanoff, @reviewer Veer Sharma
-        // Stop early if there's no valid title or the playlist is empty 
-        if (title == null || title.isBlank() || songCount == 0) {
-            return false;
-        }
-
-        // Look through only the filled spots in the array (0 up to songCount - 1)
+    public boolean removeSong(String title) { //@author Alex Saroukhanoff, @reviewer Veer Sharma 
+        // Loop through the songs currently in the playlist
         for (int i = 0; i < songCount; i++) {
-            // Check if this song matches the title (ignoring upper/lowercase)
-            if (songs[i].getTitle().equalsIgnoreCase(title.trim())) {
-
+            // Check if the current song's title matches (ignoring case)
+            if (songs[i].getTitle().equalsIgnoreCase(title)) {
+                
                 // Shift every song after index i one spot to the left
                 for (int j = i; j < songCount - 1; j++) {
                     songs[j] = songs[j + 1];
                 }
 
-                // Clear the leftover duplicate at the end and lower songCount
+                // Set the old last slot to null and decrease songCount
                 songs[songCount - 1] = null;
                 songCount--;
 
-                // Done! Return true after removing the first match
-                return true;
+                return true; // Stop after removing the first match
             }
         }
 
-        // No matching song was found
-        return false;
+        return false; // Song was not found
     }
 
-    /**
-     * Returns a new Song array sized to fit only the songs by the given artist
-     * (ignoring upper/lowercase).
-     */
-    public Song[] getArtistSpotlight(String artist) { //@author Veer Sharma, @reviewer Evan Lu
-        // Return an empty array if no artist name was given
-        if (artist == null || artist.isBlank()) {
-            return new Song[0];
-        }
-
-        // Step 1: Count how many songs match so we know the exact array size needed
+//@author Veer Sharma, @reviewer Alex Saroukhanoff
+    public Song[] getArtistSpotlight(String artist) {
+        // First loop: count how many songs match the artist
         int count = 0;
         for (int i = 0; i < songCount; i++) {
-            if (songs[i].getArtist().equalsIgnoreCase(artist.trim())) {
+            if (songs[i].getArtist().equalsIgnoreCase(artist)) {
                 count++;
             }
         }
+        Song[] result = new Song[count];
 
-        // Step 2: Create the exact-sized array and fill it with matching songs
-        Song[] matches = new Song[count];
-        int index = 0;
+        // Second loop: copy each matching song into the new array
+        int indx = 0;
         for (int i = 0; i < songCount; i++) {
-            if (songs[i].getArtist().equalsIgnoreCase(artist.trim())) {
-                matches[index] = songs[i];
-                index++;
+            if (songs[i].getArtist().equalsIgnoreCase(artist)) {
+                result[indx] = songs[i];
+                indx++;
             }
         }
 
-        return matches;
+        return result;
     }
 }
