@@ -98,11 +98,10 @@ public class PlaylistManager {
         String initials = "";
         for (int i = 0; i < songCount; i++) {
             String t = songs[i].getTitle().trim();
-            // BUG FIX: Only take substring(0, 1) if t is not empty so blank titles don't crash @author Alex Saroukhanoff, @reviewer Evan Lu
-            // Symptom: A blank title like "   " throws a StringIndexOutOfBoundsException in Test 6.
-            // Root Cause: After trim(), "   " becomes "" (length 0), so substring(0, 1) has no
-            //             character at index 0.
-            // Fix: Only call substring(0, 1) when t.length() > 0 so blank titles get skipped.
+            // BUG FIX: makes sure that it doesn't get a blank title for the initials @author Alex Saroukhanoff, @reviewer Evan Lu
+            // Symptom: a blank title like "   " throws a string out of bounds exception
+            // Root Cause: after trim(), "   " becomes "" , so substring(0, 1) tries to get an index that doesnt exist
+            // Fix: only call substring(0, 1) when t.length() > 0 so it doesn't get a blank string
             if (t.length() > 0) {
                 initials += t.substring(0, 1).toUpperCase();
             }
@@ -115,11 +114,11 @@ public class PlaylistManager {
      */
     public boolean hasDuplicateTitles() {
         for (int i = 0; i < songCount; i++) {
-            //bugfix: Changed 'j = i' to 'j = i + 1' so it doesn't compare the same song to itself @author alex Saroukhanoff, @reviewer Veer Sharma
-            // Symptom: hasDuplicateTitles() returns true even when all song titles are different.
-            // Root Cause: The inner loop starts at j = 0, so when i == j it compares a song's
+            // BUG FIX: changed 'j = i' to 'j = i + 1' so it doesn't compare the song to itself @author alex Saroukhanoff, @reviewer Veer Sharma
+            // Symptom: always returns true
+            // Root Cause: the inner loop starts at j = 0, so when i == j it compares a song's
             //             title with itself.
-            // Fix: Start the inner loop at j = i + 1 so each song is only compared with later songs.
+            // Fix: start the inner loop at j = i + 1 so each song is only compared with later songs.
             for (int j = i+1; j < songCount; j++) {
                 if (songs[i].getTitle().equalsIgnoreCase(songs[j].getTitle())) {
                     return true;
@@ -138,7 +137,7 @@ public class PlaylistManager {
      * elements left, sets the vacated trailing slot to null, and updates songCount.
      */
     public boolean removeSong(String title) { //@author Alex Saroukhanoff, @reviewer Veer Sharma 
-        // Loop through the songs currently in the playlist
+        // loop through the songs currently in the playlist
         for (int i = 0; i < songCount; i++) {
             // Check if the current song's title matches (ignoring case)
             if (songs[i].getTitle().equalsIgnoreCase(title)) {
