@@ -8,7 +8,7 @@ public class Song {
     public Song(String title, String artist, int durationSeconds, boolean isExplicit) {
         if (title == null) {
             throw new IllegalArgumentException("Title cannot be null");
-        } //Bug Fix: Added null check for title to pass test 6 @author Veer Sharma, @reviewer Evan Lu
+        } //Bug Fix: Added null check for title to pass test 6    @author Veer Sharma, @reviewer Evan Lu
 
         this.title = title;
         this.artist = artist;
