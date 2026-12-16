@@ -6,9 +6,7 @@ public class Song {
     private int playCount;
 
     public Song(String title, String artist, int durationSeconds, boolean isExplicit) {
-        if (title == null) {
-            throw new IllegalArgumentException("Title cannot be null");
-        } //Bug Fix: Added null check for title to pass test 6    @author Veer Sharma, @reviewer Evan Lu
+        
 
         this.title = title;
         this.artist = artist;
@@ -34,6 +32,9 @@ public class Song {
         int mins = durationSeconds / 60;
         int secs = durationSeconds % 60;
         // FIX: Format as "M:SS" with a colon and leading zero instead of "mins + secs + """ @author Veer Sharma, @reviewer Alex Saroukhanoff
+        // Symptom: Duration printed without a colon or leading zero on seconds.
+        // Root Cause: Minutes and seconds weren't formatted with "%d:%02d".
+        // Fix: Use String.format("%d:%02d", mins, secs) so seconds under 10 show a leading zero.
         return String.format("%d:%02d", mins, secs);
     }
 
