@@ -132,10 +132,6 @@ public class PlaylistManager {
     // TODO: STUDENT EXTENSION METHODS (Write from scratch below)
     // =========================================================================
 
-    /**
-     * Removes the first song matching title (case-insensitive), shifts remaining
-     * elements left, sets the vacated trailing slot to null, and updates songCount.
-     */
     public boolean removeSong(String title) { //@author Alex Saroukhanoff, @reviewer Veer Sharma 
         // loop through the songs currently in the playlist
         for (int i = 0; i < songCount; i++) {
