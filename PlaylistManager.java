@@ -31,8 +31,8 @@ public class PlaylistManager {
      */
     public boolean playSong(String targetTitle) {
         //BUG FIX @author Veer Sharma, @reviewer Evan Lu
-        // Problem: Looping over songs.length can crash with a NullPointerException on empty slots.
-        // Root Cause: The loop goes up to songs.length instead of songCount, reaching null spots past the active songs that it can't print.
+        // Symptom: Looping over songs.length can crash with the NullPointerException on empty slots.
+        // Root Cause: The loop goes up to songs.length instead of songCount, (null spots past the active songs that it can't print)
         // Fix: Change the loop limit to songCount so only added songs are checked.
         for (int i = 0; i < songCount; i++) {
             String currentTitle = songs[i].getTitle();
@@ -169,7 +169,7 @@ public class PlaylistManager {
         }
         Song[] result = new Song[count];
 
-        // Second loop: copy each matching song into the new array
+        // Second loop: copy each matching song into a new array
         int indx = 0;
         for (int i = 0; i < songCount; i++) {
             if (songs[i].getArtist().equalsIgnoreCase(artist)) {
