@@ -30,13 +30,13 @@ public class PlaylistManager {
      * Returns true if found and played, false otherwise. 
      */
     public boolean playSong(String targetTitle) {
-        //BUG FIX @author Veer Sharma, @reviewer Evan Lu
+        //BUG FIX 2 @author Veer Sharma, @reviewer Evan Lu
         // Symptom: Looping over songs.length can crash with the NullPointerException on empty slots.
         // Root Cause: The loop goes up to songs.length instead of songCount, (null spots past the active songs that it can't print)
         // Fix: Change the loop limit to songCount so only added songs are checked.
         for (int i = 0; i < songCount; i++) {
             String currentTitle = songs[i].getTitle();
-            if (currentTitle.equalsIgnoreCase(targetTitle)) { //BUG FIX: Changed '==' to '.equalsIgnoreCase()' @author Evan Lu, @reviewer Veer Sharma
+            if (currentTitle.equalsIgnoreCase(targetTitle)) { //BUG FIX 3 : Changed '==' to '.equalsIgnoreCase()' @author Evan Lu, @reviewer Veer Sharma
             // Symptom: Passing a matching title in different casing (like "levitating") doesn't match.
             // Root Cause: The original code used '==' , which checks
             //             if two String references point to the same object instead of matching text. The code also didnt use the lowercase calls
@@ -53,7 +53,7 @@ public class PlaylistManager {
      */
     public int countCleanShortSongs(int maxSeconds) {
         int count = 0;
-        for (int i = 0; i < songCount; i++) { //BUG FIX: Changed '||' to '&&' so it does AND instead of OR @author Evan Lu, @reviewer Veer Sharma
+        for (int i = 0; i < songCount; i++) { //BUG FIX 4: Changed '||' to '&&' so it does AND instead of OR @author Evan Lu, @reviewer Veer Sharma
             // Symptom: Test 3 counts too many songs bc it includes songs that are  clean
             //          or  under maxSeconds.
             // Root Cause: It uses '||' (OR) instead of '&&' (AND), so it doesn't require both conditions to be true.
@@ -73,7 +73,7 @@ public class PlaylistManager {
             return null;
         }
         Song topSong = null;
-
+        //bug fix 5
         // Symptom: Calling getMostPlayedSong() crashes with an ArrayIndexOutOfBoundsException, @author Evan Lu, @reviewer Alex Saroukhanoff
         //          and blank-titled songs like "   " get returned instead of valid songs.
         // Root Cause: The loop used 'i <= songCount' (going out of bounds) and defaulted topSong
@@ -98,7 +98,7 @@ public class PlaylistManager {
         String initials = "";
         for (int i = 0; i < songCount; i++) {
             String t = songs[i].getTitle().trim();
-            // BUG FIX: makes sure that it doesn't get a blank title for the initials @author Alex Saroukhanoff, @reviewer Evan Lu
+            // BUG FIX 6: makes sure that it doesn't get a blank title for the initials @author Alex Saroukhanoff, @reviewer Evan Lu
             // Symptom: a blank title like "   " throws a string out of bounds exception
             // Root Cause: after trim(), "   " becomes "" , so substring(0, 1) tries to get an index that doesnt exist
             // Fix: only call substring(0, 1) when t.length() > 0 so it doesn't get a blank string
@@ -114,7 +114,7 @@ public class PlaylistManager {
      */
     public boolean hasDuplicateTitles() {
         for (int i = 0; i < songCount; i++) {
-            // BUG FIX: changed 'j = i' to 'j = i + 1' so it doesn't compare the song to itself @author alex Saroukhanoff, @reviewer Veer Sharma
+            // BUG FIX 7: changed 'j = i' to 'j = i + 1' so it doesn't compare the song to itself @author alex Saroukhanoff, @reviewer Veer Sharma
             // Symptom: always returns true
             // Root Cause: the inner loop starts at j = 0, so when i == j it compares a song's
             //             title with itself.
@@ -135,7 +135,6 @@ public class PlaylistManager {
     public boolean removeSong(String title) { //@author Alex Saroukhanoff, @reviewer Veer Sharma 
         // loop through the songs currently in the playlist
         for (int i = 0; i < songCount; i++) {
-            // Check if the current song's title matches (ignoring case)
             if (songs[i].getTitle().equalsIgnoreCase(title)) {
                 
                 // Shift every song after index i one spot to the left
@@ -147,16 +146,15 @@ public class PlaylistManager {
                 songs[songCount - 1] = null;
                 songCount--;
 
-                return true; // Stop after removing the first match
+                return true;
             }
         }
 
-        return false; // Song was not found
+        return false; 
     }
 
 //@author Veer Sharma, @reviewer Alex Saroukhanoff
     public Song[] getArtistSpotlight(String artist) {
-        // First loop: count how many songs match the artist
         int count = 0;
         for (int i = 0; i < songCount; i++) {
             if (songs[i].getArtist().equalsIgnoreCase(artist)) {
@@ -165,7 +163,6 @@ public class PlaylistManager {
         }
         Song[] result = new Song[count];
 
-        // Second loop: copy each matching song into a new array
         int indx = 0;
         for (int i = 0; i < songCount; i++) {
             if (songs[i].getArtist().equalsIgnoreCase(artist)) {

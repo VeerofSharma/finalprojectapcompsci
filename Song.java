@@ -31,6 +31,7 @@ public class Song {
     public String getFormattedDuration() {
         int mins = durationSeconds / 60;
         int secs = durationSeconds % 60;
+        //bug 1
         // FIX: Format as "Minutes:seconds" with a colon and leading zero instead of "mins + secs + """ @author Veer Sharma, @reviewer Alex Saroukhanoff
         // Symptom: Duration printed without a colon/leading zero on seconds.
         // Root Cause: Minutes and seconds weren't formatted with "%d:%02d".
